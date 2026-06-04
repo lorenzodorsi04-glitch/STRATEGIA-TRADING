@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strategia di Trading — Lorenzo</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #F7F6F2;
+  --paper: #FFFFFF;
+  --ink: #141414;
+  --ink2: #4A4A4A;
+  --ink3: #9A9A9A;
+  --accent: #1A1AFF;
+  --accent-bg: #EEF0FF;
+  --green: #006644;
+  --green-bg: #EDFAF4;
+  --red: #CC1A1A;
+  --red-bg: #FFF0F0;
+  --amber: #7A4800;
+  --amber-bg: #FFF8EE;
+  --border: #E0DDD5;
+  --mono: 'IBM Plex Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+
+html { font-size: 15px; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── PAGE LAYOUT ── */
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 48px 32px 80px;
+}
+
+/* ── COVER ── */
+.cover {
+  border-bottom: 2px solid var(--ink);
+  padding-bottom: 36px;
+  margin-bottom: 52px;
+}
+.cover-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.cover-title {
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: -1.2px;
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.cover-sub {
+  font-size: 15px;
+  color: var(--ink2);
+  font-weight: 400;
+}
+.cover-flow {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-top: 28px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.flow-item {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  padding: 5px 12px;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 3px;
+}
+.flow-arrow {
+  font-size: 12px;
+  color: var(--ink3);
+  padding: 0 2px;
+}
+
+/* ── SECTION ── */
+.section {
+  margin-bottom: 52px;
+}
+.section-header {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-bottom: 22px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.section-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink3);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.section-title {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+/* ── CONTENT BLOCKS ── */
+.rule-block {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 12px;
+}
+.rule-block-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+ul.rules {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+ul.rules li {
+  display: flex;
+  gap: 10px;
+  font-size: 13.5px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+ul.rules li::before {
+  content: '—';
+  color: var(--ink3);
+  flex-shrink: 0;
+  font-family: var(--mono);
+  margin-top: 1px;
+}
+ul.rules li strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ── CALLOUT ── */
+.callout {
+  display: flex;
+  gap: 14px;
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin-bottom: 12px;
+  align-items: flex-start;
+}
+.callout.accent { background: var(--accent-bg); border-left: 3px solid var(--accent); }
+.callout.green  { background: var(--green-bg);  border-left: 3px solid var(--green); }
+.callout.red    { background: var(--red-bg);    border-left: 3px solid var(--red); }
+.callout.amber  { background: var(--amber-bg);  border-left: 3px solid var(--amber); }
+.callout-icon { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+.callout-text { font-size: 13.5px; line-height: 1.55; }
+.callout.accent .callout-text { color: var(--accent); font-weight: 600; }
+.callout.green  .callout-text { color: var(--green); }
+.callout.red    .callout-text { color: var(--red); font-weight: 600; }
+.callout.amber  .callout-text { color: var(--amber); }
+
+/* ── DIAGRAMS ── */
+.diagram {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 22px 20px;
+  margin-bottom: 14px;
+}
+.diagram-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 18px;
+}
+
+/* HTF→LTF pyramid */
+.pyramid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pyramid-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pyramid-bar {
+  height: 38px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  padding: 0 16px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+.pyramid-bar.w1  { background: #141414; width: 100%; }
+.pyramid-bar.w2  { background: #2A2A2A; width: 82%; }
+.pyramid-bar.w3  { background: #444;    width: 62%; }
+.pyramid-bar.w4  { background: #666;    width: 44%; }
+.pyramid-meta {
+  font-size: 12px;
+  color: var(--ink3);
+  white-space: nowrap;
+}
+
+/* AMD diagram */
+.amd-flow {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+.amd-block {
+  flex: 1;
+  padding: 16px 12px;
+  text-align: center;
+  border-radius: 0;
+  position: relative;
+}
+.amd-block:first-child { border-radius: 8px 0 0 8px; background: #EEF6FF; border: 1px solid #C8DCFF; }
+.amd-block:nth-child(2) { background: #FFF3ED; border: 1px solid #FFD0B8; border-left: none; border-right: none; }
+.amd-block:last-child { border-radius: 0 8px 8px 0; background: #EDFAF4; border: 1px solid #B8EDD8; }
+.amd-letter {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.amd-block:first-child .amd-letter { color: #1A5CCC; }
+.amd-block:nth-child(2) .amd-letter { color: #CC4A00; }
+.amd-block:last-child .amd-letter { color: var(--green); }
+.amd-name {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin-bottom: 5px;
+}
+.amd-desc {
+  font-size: 11px;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+.amd-arrow {
+  display: flex;
+  align-items: center;
+  font-size: 18px;
+  color: var(--ink3);
+  padding: 0 2px;
+}
+
+/* Range operativo diagram */
+.range-flow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.range-node {
+  padding: 8px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--mono);
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+.rn-acc { background: #EEF6FF; color: #1A5CCC; border: 1px solid #C8DCFF; }
+.rn-sweep { background: #FFF3ED; color: #CC4A00; border: 1px solid #FFD0B8; }
+.rn-bos { background: #F5F0FF; color: #5C1ACC; border: 1px solid #D8C8FF; }
+.rn-imb { background: var(--amber-bg); color: var(--amber); border: 1px solid #FFD8A0; }
+.rn-dist { background: var(--green-bg); color: var(--green); border: 1px solid #B8EDD8; }
+.range-arrow { color: var(--ink3); font-size: 14px; }
+
+/* Esecuzione weights */
+.weight-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.weight-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.weight-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  min-width: 170px;
+  color: var(--ink);
+}
+.weight-track {
+  flex: 1;
+  height: 8px;
+  background: var(--bg);
+  border-radius: 4px;
+  overflow: hidden;
+}
+.weight-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+.weight-pct {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Failed Auction diagram */
+.fa-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.fa-card {
+  padding: 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.fa-card.ok { background: var(--green-bg); border-color: #B8EDD8; }
+.fa-card.no { background: var(--red-bg); border-color: #FFB8B8; }
+.fa-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.fa-card.ok .fa-label { color: var(--green); }
+.fa-card.no .fa-label { color: var(--red); }
+.fa-body-text {
+  font-size: 13px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+
+/* ── 2-COL GRID ── */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.mini-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px;
+}
+.mini-card-title {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* ── ENTRA/NON ENTRARE TABLE ── */
+.verdict-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.verdict-col {
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.verdict-col.go { background: var(--green-bg); border: 1px solid #B8EDD8; }
+.verdict-col.nogo { background: var(--red-bg); border: 1px solid #FFB8B8; }
+.verdict-col-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.verdict-col.go .verdict-col-title { color: var(--green); }
+.verdict-col.nogo .verdict-col-title { color: var(--red); }
+ul.verdict-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+ul.verdict-list li {
+  font-size: 13px;
+  color: var(--ink2);
+  display: flex;
+  gap: 8px;
+  line-height: 1.4;
+}
+ul.verdict-list li::before {
+  content: '·';
+  color: var(--ink3);
+  flex-shrink: 0;
+  font-weight: 700;
+}
+
+/* ── CHECKLIST FINALE ── */
+.checklist-flow {
+  display: flex;
+  gap: 0;
+  align-items: stretch;
+}
+.cl-step {
+  flex: 1;
+  padding: 16px 12px;
+  text-align: center;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  position: relative;
+}
+.cl-step:not(:last-child) { border-right: none; }
+.cl-step:first-child { border-radius: 8px 0 0 8px; }
+.cl-step:last-child { border-radius: 0 8px 8px 0; }
+.cl-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  margin-bottom: 6px;
+}
+.cl-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.cl-tf {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent);
+}
+
+/* ── OBIETTIVI LIST ── */
+.obj-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.obj-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.obj-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  flex-shrink: 0;
+  margin-top: 1px;
+  min-width: 22px;
+}
+.obj-text {
+  font-size: 13.5px;
+  color: var(--ink2);
+  line-height: 1.5;
+}
+
+/* ── KL COMPONENTS ── */
+.kl-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.kl-item {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 10px;
+  text-align: center;
+}
+.kl-icon {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+.kl-name {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+.kl-desc {
+  font-size: 10px;
+  color: var(--ink3);
+  line-height: 1.3;
+}
+
+/* ── PRICE ACTION PILLARS ── */
+.pillars {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.pillar {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px;
+}
+.pillar-n {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 5px;
+}
+.pillar-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.pillar-desc {
+  font-size: 12px;
+  color: var(--ink2);
+  line-height: 1.4;
+}
+
+/* ── SETUP TYPES TABLE ── */
+.setup-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: var(--paper);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.setup-table th {
+  background: var(--bg);
+  padding: 10px 14px;
+  text-align: left;
+  font-size: 10px;
+  font-family: var(--mono);
+  letter-spacing: 1px;
+  color: var(--ink3);
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+}
+.setup-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink2);
+  vertical-align: top;
+}
+.setup-table tr:last-child td { border-bottom: none; }
+.setup-table td:first-child { font-weight: 600; color: var(--ink); }
+
+/* ── FOOTER ── */
+.doc-footer {
+  margin-top: 60px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.footer-text {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink3);
+  letter-spacing: 1px;
+}
+
+/* ── PRINT ── */
+@media print {
+  body { background: #fff; }
+  .page { padding: 20px 28px 40px; }
+  .section { break-inside: avoid; }
+  .diagram, .rule-block, .callout { break-inside: avoid; }
+}
+
+@media (max-width: 600px) {
+  .page { padding: 28px 18px 60px; }
+  .cover-title { font-size: 28px; }
+  .amd-flow { flex-direction: column; }
+  .amd-block:first-child { border-radius: 8px 8px 0 0; }
+  .amd-block:last-child { border-radius: 0 0 8px 8px; }
+  .fa-grid, .two-col, .verdict-grid, .kl-grid, .pillars { grid-template-columns: 1fr; }
+  .checklist-flow { flex-direction: column; }
+  .cl-step { border-right: 1px solid var(--border) !important; border-bottom: none; }
+  .cl-step:first-child { border-radius: 8px 8px 0 0; }
+  .cl-step:last-child { border-radius: 0 0 8px 8px; }
+  .pyramid-bar.w2 { width: 90%; }
+  .pyramid-bar.w3 { width: 78%; }
+  .pyramid-bar.w4 { width: 60%; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── COVER ── -->
+  <div class="cover">
+    <div class="cover-tag">Lorenzo Dorsi · Strategia Personale</div>
+    <div class="cover-title">Trading<br>Professionale</div>
+    <div class="cover-sub">Schema operativo — dalla lettura del mercato all'esecuzione</div>
+    <div class="cover-flow">
+      <span class="flow-item">HTF → LTF</span>
+      <span class="flow-arrow">›</span>
+      <span class="flow-item">AMD</span>
+      <span class="flow-arrow">›</span>
+      <span class="flow-item">Key Level</span>
+      <span class="flow-arrow">›</span>
+      <span class="flow-item">Range Operativo</span>
+      <span class="flow-arrow">›</span>
+      <span class="flow-item">Failed Auction</span>
+      <span class="flow-arrow">›</span>
+      <span class="flow-item">Tempo & Prezzo</span>
+    </div>
+  </div>
+
+  <!-- ── 00 OBIETTIVI ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">00</span>
+      <span class="section-title">Obiettivi del Trader</span>
+    </div>
+    <div class="obj-list">
+      <div class="obj-item"><span class="obj-num">01</span><span class="obj-text">Tradare correttamente il <strong>range mensile</strong> (Swing Trading)</span></div>
+      <div class="obj-item"><span class="obj-num">02</span><span class="obj-text">Tradare correttamente il <strong>range settimanale</strong> (Day Trading)</span></div>
+      <div class="obj-item"><span class="obj-num">03</span><span class="obj-text">Rafforzare la capacità di <strong>lettura generale del mercato</strong></span></div>
+      <div class="obj-item"><span class="obj-num">04</span><span class="obj-text">Anticipare correttamente i <strong>Key Level</strong> e i Punti d'Origine</span></div>
+      <div class="obj-item"><span class="obj-num">05</span><span class="obj-text">Leggere correttamente le <strong>tempistiche di mercato</strong></span></div>
+    </div>
+    <div style="margin-top:12px">
+      <div class="callout accent">
+        <span class="callout-icon">→</span>
+        <span class="callout-text">Il punto 4 e 5 portano ai punti 1 e 2 — prima capisci il TEMPO e i KEY LEVEL, poi riesci a tradare i range.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 01 STRUTTURA TEMPORALE ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <span class="section-title">Struttura Temporale</span>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Gerarchia HTF → LTF</div>
+      <div class="pyramid">
+        <div class="pyramid-row">
+          <div class="pyramid-bar w1">Daily · W · M</div>
+          <span class="pyramid-meta">Contesto · Bias</span>
+        </div>
+        <div class="pyramid-row">
+          <div class="pyramid-bar w2">H4 · H1</div>
+          <span class="pyramid-meta">Analisi + KL</span>
+        </div>
+        <div class="pyramid-row">
+          <div class="pyramid-bar w3">M15 · M5</div>
+          <span class="pyramid-meta">Esecuzione</span>
+        </div>
+        <div class="pyramid-row">
+          <div class="pyramid-bar w4">M1</div>
+          <span class="pyramid-meta">Rifin. SL/Entry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="rule-block">
+        <div class="rule-block-title">Regole del tempo</div>
+        <ul class="rules">
+          <li>Daily + H4 sempre — contesto e sessione</li>
+          <li>H1 raffina le zone del Daily e resta il riferimento principale</li>
+          <li>M5 solo per l'entrata — nessuna analisi, solo esecuzione</li>
+          <li>Il mercato è ciclico ma <strong>non ripetitivo</strong></li>
+          <li>News = TF alti (H4→W) · Senza news = da H4 in giù</li>
+        </ul>
+      </div>
+      <div class="rule-block">
+        <div class="rule-block-title">Apertura / Chiusura</div>
+        <ul class="rules">
+          <li>Apertura mensile/weekly/daily = <strong>fondamentali</strong></li>
+          <li>Indica Prem/Disc e la direzione probabile</li>
+          <li>Il minimo della giornata è un POI — atteso il giorno dopo</li>
+          <li>Punto A = apertura (certo nel tempo) · Punto B = arrivo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout amber">
+      <span class="callout-icon">⚠</span>
+      <span class="callout-text">Sotto apertura mensile → trend ribassista verso equilibrio → aspetta settimana short con momento manipolativo (es. martedì) prima del vero movimento.</span>
+    </div>
+  </div>
+
+  <!-- ── 02 BIAS ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <span class="section-title">Bias & Analisi Multi-Timeframe</span>
+    </div>
+
+    <div class="pillars" style="margin-bottom:12px">
+      <div class="pillar">
+        <div class="pillar-n">01</div>
+        <div class="pillar-title">Bias Multi-TF</div>
+        <div class="pillar-desc">Narrativa direzionale. Bias giornaliero = vantaggio statistico.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">02</div>
+        <div class="pillar-title">Intensità</div>
+        <div class="pillar-desc">Bilanciamento S/D. Inefficienza quando domanda e offerta divergono.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">03</div>
+        <div class="pillar-title">Scambio</div>
+        <div class="pillar-desc">Origine delle zone non scambiate in modo efficiente.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">04</div>
+        <div class="pillar-title">Rifinimento</div>
+        <div class="pillar-desc">Volume Profile (Value Area) + VWAP dinamico.</div>
+      </div>
+    </div>
+
+    <div class="rule-block">
+      <div class="rule-block-title">Costruzione del Bias Giornaliero</div>
+      <ul class="rules">
+        <li>Lo scalper si basa sull'ultimo periodo, il day trader sulla settimana</li>
+        <li>Potenzialità direzionale: fino a dove sono buy/sell? → cercare movimenti esplosivi</li>
+        <li>Sbilanciarsi troppo spesso = si perde il bias e si moltiplicano gli errori</li>
+        <li><strong>HTF = Analisi · LTF = Esecuzione</strong> — stessi ragionamenti in entrambi</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 03 KEY LEVEL ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <span class="section-title">Key Level — Lo Strumento Principale</span>
+    </div>
+
+    <div class="callout red">
+      <span class="callout-icon">✕</span>
+      <span class="callout-text">SE NON C'È IL KEY LEVEL → NON C'È IL TRADE</span>
+    </div>
+
+    <div class="kl-grid">
+      <div class="kl-item">
+        <div class="kl-icon">↕</div>
+        <div class="kl-name">Max / Min</div>
+        <div class="kl-desc">Swing su TF alti con movimento impulsivo</div>
+      </div>
+      <div class="kl-item">
+        <div class="kl-icon">⬜</div>
+        <div class="kl-name">IMB</div>
+        <div class="kl-desc">Imbalance — gap lasciato da un impulso</div>
+      </div>
+      <div class="kl-item">
+        <div class="kl-icon">⬛</div>
+        <div class="kl-name">RSB</div>
+        <div class="kl-desc">Rejection Block — zona di rifiuto netta</div>
+      </div>
+      <div class="kl-item">
+        <div class="kl-icon">⟺</div>
+        <div class="kl-name">Prem / Disc</div>
+        <div class="kl-desc">Posizione rispetto all'equilibrio (50%)</div>
+      </div>
+    </div>
+
+    <div class="rule-block">
+      <div class="rule-block-title">Regole del Key Level</div>
+      <ul class="rules">
+        <li>KL = Max/Min, IMB o RSB che <strong>porta un movimento impulsivo</strong></li>
+        <li>I punti d'origine corrispondono <strong>sempre</strong> ai Key Level — studia il passato</li>
+        <li>Open/Close/Max/Min di riferimento devono essere swing di TF alti</li>
+        <li>Ogni Punto d'Entrata è un Punto d'Uscita — il prezzo arriva al KL e reagisce</li>
+        <li>Criteri completi: <strong>KL + Rottura di Struttura + IMB + fasce orarie</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 04 AMD ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <span class="section-title">Concetto AMD</span>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Accumulation → Manipulation → Distribution</div>
+      <div class="amd-flow">
+        <div class="amd-block">
+          <div class="amd-letter">A</div>
+          <div class="amd-name">ACCUMULATION</div>
+          <div class="amd-desc">Range laterale · raccolta ordini</div>
+        </div>
+        <div class="amd-arrow">→</div>
+        <div class="amd-block">
+          <div class="amd-letter">M</div>
+          <div class="amd-name">MANIPULATION</div>
+          <div class="amd-desc">Falsa rottura · sweep liquidità</div>
+        </div>
+        <div class="amd-arrow">→</div>
+        <div class="amd-block">
+          <div class="amd-letter">D</div>
+          <div class="amd-name">DISTRIBUTION</div>
+          <div class="amd-desc">Espansione direzionale</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout accent">
+      <span class="callout-icon">!</span>
+      <span class="callout-text">AMD ci sarà sempre — ma funziona SOLO con: Contestualizzazione + KL forte + Order Flow/Momentum</span>
+    </div>
+
+    <div class="rule-block">
+      <div class="rule-block-title">Regole operative AMD</div>
+      <ul class="rules">
+        <li>Cerca AMD <strong>solo</strong> quando sono presenti tutti e 3 i concetti</li>
+        <li>Se sei già nell'espansione in H1 → funziona solo se supportato dal Daily</li>
+        <li>Non cercare AMD in H1 se non è supportato dal TF superiore</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 05 RANGE OPERATIVO ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <span class="section-title">Range Operativo</span>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Struttura del Range</div>
+      <div class="range-flow">
+        <span class="range-node rn-acc">ACC / POC</span>
+        <span class="range-arrow">→</span>
+        <span class="range-node rn-sweep">$ Sweep</span>
+        <span class="range-arrow">→</span>
+        <span class="range-node rn-bos">BOS</span>
+        <span class="range-arrow">→</span>
+        <span class="range-node rn-imb">IMB</span>
+        <span class="range-arrow">→</span>
+        <span class="range-node rn-dist">Distribuzione</span>
+      </div>
+    </div>
+
+    <div class="rule-block">
+      <div class="rule-block-title">Logica del Range</div>
+      <ul class="rules">
+        <li>Il movimento deve: <strong>prendere liquidità ($) + rompere struttura (BOS) + avere IMB</strong></li>
+        <li>Ampio range = KL di TF alto · Piccolo range = KL H1</li>
+        <li>Aspettare sempre il raggiungimento dell'equilibrio</li>
+        <li>Se il prezzo reagisce <strong>prima</strong> del KL → divergenza o procedura istituzionale. Massima attenzione</li>
+        <li>Criteri: $ KL + IMB + BOS + Divergenza</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 06 ESECUZIONE ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <span class="section-title">Esecuzione — HTF → LTF</span>
+    </div>
+
+    <div class="diagram">
+      <div class="diagram-title">Peso relativo dei fattori</div>
+      <div class="weight-bars">
+        <div class="weight-row">
+          <span class="weight-label">HTF Range → Key Level</span>
+          <div class="weight-track"><div class="weight-fill" style="width:70%;background:#141414"></div></div>
+          <span class="weight-pct">70%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-label">LTF Setup → Esecuzione</span>
+          <div class="weight-track"><div class="weight-fill" style="width:20%;background:#555"></div></div>
+          <span class="weight-pct">20%</span>
+        </div>
+        <div class="weight-row">
+          <span class="weight-label">Tempo → Prezzo</span>
+          <div class="weight-track"><div class="weight-fill" style="width:10%;background:#999"></div></div>
+          <span class="weight-pct">10%</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout red">
+      <span class="callout-icon">✕</span>
+      <span class="callout-text">Un setup perfetto in LTF in zona sbagliata HTF = trade senza valore. Coerenza HTF + LTF obbligatoria.</span>
+    </div>
+
+    <div class="rule-block" style="margin-bottom:12px">
+      <div class="rule-block-title">Logica dell'esecuzione</div>
+      <ul class="rules">
+        <li>Nell'HTF trovi il punto da cui partire — nel LTF trovi il punto in cui entrare</li>
+        <li>Un'imbalance in range HTF rialzista in premium non va scartata — in H1 potrebbe essere in discount</li>
+        <li>Giornate di <strong>continuazione</strong> → non serve HTF obbligatorio (es. giovedì)</li>
+        <li>Giornate di <strong>reversal</strong> → KL dell'HTF obbligatorio</li>
+      </ul>
+    </div>
+
+    <table class="setup-table">
+      <thead>
+        <tr>
+          <th>Setup</th>
+          <th>Caratteristiche</th>
+          <th>Note operative</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>1 · Semplificato</td>
+          <td>Non rispetta A/D, più comune</td>
+          <td>Win Rate alto · SL largo</td>
+        </tr>
+        <tr>
+          <td>2 · Max R/R (LTF)</td>
+          <td>Piccolo TF, rischioso ma profittevole</td>
+          <td>RR alto · Win Rate basso</td>
+        </tr>
+        <tr>
+          <td>3 · Premium/Discount</td>
+          <td>Non sempre presente, raffina molto lo SL</td>
+          <td>SL preciso · meno frequente</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ── 07 FAILED AUCTION ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <span class="section-title">Failed Auction & Struttura</span>
+    </div>
+
+    <div class="fa-grid" style="margin-bottom:12px">
+      <div class="fa-card ok">
+        <div class="fa-label">✓ Rottura Effettiva</div>
+        <div class="fa-body-text">Corpo della candela sopra/sotto il KL → accettazione del prezzo. Il movimento continua nella direzione del breakout.</div>
+      </div>
+      <div class="fa-card no">
+        <div class="fa-label">✕ Falsa Rottura</div>
+        <div class="fa-body-text">Solo ombra sopra/sotto il KL → estensione del range (compressione). Possibile Failed Auction — attendi il corpo.</div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <div class="mini-card-title">Full Body</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">Ampio range in corso → impulso direzionale attivo. Seguire il movimento.</div>
+      </div>
+      <div class="mini-card">
+        <div class="mini-card-title">Doji</div>
+        <div style="font-size:13px;color:var(--ink2);line-height:1.5">Piccolo range → accumulo / manipolazione in corso. Attendi l'espansione successiva.</div>
+      </div>
+    </div>
+
+    <div class="rule-block">
+      <div class="rule-block-title">Regole Failed Auction</div>
+      <ul class="rules">
+        <li>FA = iniziativa di breakout ripetuta che produce lo stesso esito o un fallimento strutturale</li>
+        <li>Vantaggio massimo se la FA avviene in <strong>corrispondenza del bias del TF superiore</strong></li>
+        <li>Reversal → KL HTF necessario + piccolo range + movimento posticipato</li>
+        <li>Continuazione → FA diretta + movimento immediato</li>
+        <li>Piccolo range che raggiunge punto importante → possibilità di ampio range successivo</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ── 08 PRICE ACTION AVANZATA ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <span class="section-title">Price Action Avanzata</span>
+    </div>
+
+    <div class="two-col">
+      <div class="rule-block">
+        <div class="rule-block-title">Supply / Demand Dominante</div>
+        <ul class="rules">
+          <li>Una S/D è dominante finché non viene rotta dalla S/D dominante precedente</li>
+          <li>Visione chiara solo con rottura della S/D dominante precedente</li>
+          <li>Ritorno alla Value Area: se l'inefficienza non regge → Demand sottostante (scalini)</li>
+          <li>Prem/Disc deve corrispondere nel prezzo <strong>E nel tempo</strong></li>
+        </ul>
+      </div>
+      <div class="rule-block">
+        <div class="rule-block-title">Massimizzare R/R</div>
+        <ul class="rules">
+          <li>Un KL in M15 diventa un range operativo in M1/M5</li>
+          <li>SL sopra al max del range in M1 (NON sopra al MAS)</li>
+          <li>TP invariato → R/R molto grande</li>
+          <li>Raffinamento: scendere ~4 volte nel TF (H1→M15, M15→M1)</li>
+          <li>Sbilanciarsi troppo = si capisce il bias ma si perdono i target</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout green">
+      <span class="callout-icon">✓</span>
+      <span class="callout-text">Trading preciso = analisi corretta. Trade ad alto R/R possibili solo con correlazione Multi-TF. Non bisogna prevedere il minimo — bisogna aspettare che si crei.</span>
+    </div>
+  </div>
+
+  <!-- ── CHECKLIST FINALE ── -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">→</span>
+      <span class="section-title">Checklist Operativa</span>
+    </div>
+
+    <div class="checklist-flow" style="margin-bottom:20px">
+      <div class="cl-step">
+        <div class="cl-num">01</div>
+        <div class="cl-label">Bias</div>
+        <div class="cl-tf">Daily · W</div>
+      </div>
+      <div class="cl-step">
+        <div class="cl-num">02</div>
+        <div class="cl-label">Key Level</div>
+        <div class="cl-tf">H4 · H1</div>
+      </div>
+      <div class="cl-step">
+        <div class="cl-num">03</div>
+        <div class="cl-label">Range Op.</div>
+        <div class="cl-tf">H1 · M15</div>
+      </div>
+      <div class="cl-step">
+        <div class="cl-num">04</div>
+        <div class="cl-label">Entry</div>
+        <div class="cl-tf">M5 · M1</div>
+      </div>
+    </div>
+
+    <div class="verdict-grid">
+      <div class="verdict-col go">
+        <div class="verdict-col-title">✓ &nbsp;Entra se...</div>
+        <ul class="verdict-list">
+          <li>Bias HTF confermato</li>
+          <li>KL identificato e valido</li>
+          <li>Sei in Prem/Disc corretto</li>
+          <li>BOS + IMB nel LTF presenti</li>
+          <li>Sessione giusta (Londra/NY)</li>
+          <li>R/R favorevole (min. 1:3)</li>
+        </ul>
+      </div>
+      <div class="verdict-col nogo">
+        <div class="verdict-col-title">✕ &nbsp;Non entrare se...</div>
+        <ul class="verdict-list">
+          <li>Sei già in espansione senza POI</li>
+          <li>Nessun KL chiaro e forte</li>
+          <li>HTF e LTF in conflitto</li>
+          <li>Fuori dalle sessioni principali</li>
+          <li>AMD senza tutti e 3 i requisiti</li>
+          <li>Setup LTF perfetto ma HTF sbagliato</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:14px" class="callout accent">
+      <span class="callout-icon">⟳</span>
+      <span class="callout-text">TEMPO → PREZZO — Il prezzo si muove sempre in funzione del tempo. Prima capisci QUANDO, poi capisci DOVE.</span>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="doc-footer">
+    <span class="footer-text">STRATEGIA · LORENZO DORSI</span>
+    <span class="footer-text">ICT / SMART MONEY</span>
+  </div>
+
+</div>
+</body>
+</html>
